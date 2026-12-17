@@ -1,7 +1,6 @@
 # Local source material and rendering previews
 /第十三周V1.pdf
-/tmp/
-/build/
+/docs/.local/
 
 # Python and local configuration
 __pycache__/

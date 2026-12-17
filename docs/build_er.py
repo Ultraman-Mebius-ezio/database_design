@@ -8,13 +8,13 @@ from reportlab.lib.pagesizes import landscape,A3
 import xml.etree.ElementTree as ET
 from math import hypot
 
-OUT = Path(__file__).resolve().parents[1] / 'build'
-(OUT / 'pdf').mkdir(parents=True, exist_ok=True)
+OUT = Path(__file__).resolve().parent / '.local'
+OUT.mkdir(exist_ok=True)
 for key,name in [('R','msyh.ttc'),('B','msyhbd.ttc'),('N','arialbd.ttf'),('A','arial.ttf')]:
     pm.registerFont(TTFont(key,'C:/Windows/Fonts/'+name))
 W,H=2400,1697
 fw,fh=landscape(A3)
-pdf=canvas.Canvas(str(OUT/'pdf/外卖系统-ER图.pdf'),pagesize=(fw,fh),pageCompression=1)
+pdf=canvas.Canvas(str(OUT/'外卖系统-ER图.pdf'),pagesize=(fw,fh),pageCompression=1)
 pdf.setTitle("多平台外卖系统 | 实体关系图")
 pdf.setAuthor('外卖数据库设计 · V1.0')
 mx=ET.Element('mxfile',host='app.diagrams.net',type='device',compressed='false')
