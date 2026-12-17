@@ -1,0 +1,12 @@
+# Local source material and rendering previews
+/第十三周V1.pdf
+/tmp/
+/build/
+
+# Python and local configuration
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+!.env.example
