@@ -9,6 +9,7 @@
 | 文件 | 内容 |
 | --- | --- |
 | [需求与业务规则](docs/外卖系统-需求与逻辑.md) | 角色权限、订单状态、库存与退款、用券和顺路推荐的算例、验收场景 |
+| [数据表汇总](docs/外卖系统-表汇总.md) · [双栏 PDF](docs/外卖系统-表汇总.pdf) | 按 ER 图编号查阅 25 张表的用途、字段、主键、外键和唯一约束。点击外键可跳转到对应表 |
 | [四页 ER 图 PDF](docs/外卖系统-ER图.pdf) | 总图、下单与资金、用券与告警、多单配送与顺路推荐。下载后可点击总图中的实体跳转 |
 | [Draw.io 源图](docs/外卖系统-ER图.drawio) | 可编辑的实体、属性与连线 |
 | [高清 ER 总图](docs/外卖系统-ER总图.png) | 适合放大查看或插入报告 |
@@ -25,13 +26,14 @@
 | 后端 | 比较先取后送的合法顺序，选出满足时限的最短路线，判断是否推荐 |
 | MySQL | 保存订单、骑手位置、路线方案、站点顺序和推荐结果。地图路段表记录可复用的查询结果及失效时间 |
 
-## 重新生成图纸
+## 重新生成设计资料
 
-可直接用 Draw.io 编辑源图。若要从 [Python 绘图脚本](docs/build_er.py) 生成初版 PDF 和 Draw.io 文件，在安装了微软雅黑和 Arial 的 Windows 环境中从项目根目录运行以下命令。
+可直接用 Draw.io 编辑源图。要用脚本重新生成资料，请在安装了微软雅黑和 Arial 的 Windows 环境中从项目根目录运行以下命令。
 
 ```powershell
 python -m pip install reportlab==4.4.10
 python docs/build_er.py
+python docs/build_table_summary.py
 ```
 
-脚本将预览文件写入 `docs/.local/`，保留 `docs/` 中的原图。手工修改 Draw.io 文件后，改动不会自动同步到 Python 脚本。
+[绘图脚本](docs/build_er.py) 生成 ER 图。[汇总脚本](docs/build_table_summary.py) 读取绘图脚本的实体和属性，按 `docs/` 下的 Draw.io 分图核对外键，生成 Markdown 和 PDF。两个脚本均将预览文件写入 `docs/.local/`，保留已发布的资料。手工修改 Draw.io 文件后，改动不会自动同步到绘图脚本。
