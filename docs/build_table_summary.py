@@ -225,15 +225,15 @@ def ref(i):
 def markdown():
     lines = [
         "# 多平台外卖系统 · 数据表汇总", "",
-        "[双栏 PDF](外卖系统-表汇总.pdf) · [数据字典](外卖系统-数据字典.md) · [ER 图](外卖系统-ER图.pdf) · [需求与业务规则](外卖系统-需求与逻辑.md)", "",
+        "[数据字典](外卖系统-数据字典.md) · [ER 总图](外卖系统-ER总图.png) · [四页源图](外卖系统-ER图.drawio) · [需求与业务规则](外卖系统-需求与逻辑.md)", "",
         f"共 **{len(TABLES)} 张表，{len(FOREIGN)} 个外键**。{CAPTIONS[1]}", "",
         "**PK** 表示主键，**FK** 表示外键，**FK?** 表示可空外键，**UQ** 表示唯一约束。"
         "可空外键同时标注 UQ 时，仅已填写的值不能重复。组合唯一约束写在对应表的字段清单下方。", "",
         "## 表名索引", "",
-        "| 编号 | 表名 | 主键 | 每行记录的内容 | PDF 页码 |", "| --- | --- | --- | --- | ---: |",
+        "| 编号 | 表名 | 主键 | 每行记录的内容 | 数据字典 |", "| --- | --- | --- | --- | --- |",
     ]
     for i, name in TABLES.items():
-        lines.append(f"| {i:02} | [{name}](#{i:02}-{name}) | {PK[i]} | {PURPOSE[i]} | {PAGE[i]} |")
+        lines.append(f"| {i:02} | [{name}](#{i:02}-{name}) | {PK[i]} | {PURPOSE[i]} | [查字段](外卖系统-数据字典.md#{i:02}-{name}) |")
     for i, name in TABLES.items():
         if PAGE.get(i-1) != PAGE[i]:
             lines.extend(["", f"## {LAYOUT[PAGE[i] - 2][0]}", "", CAPTIONS[PAGE[i]]])
